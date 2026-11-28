@@ -14,15 +14,13 @@ Tujuannya bukan sekadar mengumpulkan test case, tetapi menunjukkan alur kerja QA
 - Dokumen QA: test plan, skenario, test case, bug report, checklist regresi, traceability matrix, dan test summary report.
 - 3 temuan bug nyata beserta bukti dan verifikasi perbaikannya.
 
-## Tangkapan layar
+## Screenshot
 
 | Desktop, ada kehadiran | Mobile 375 px |
 | --- | --- |
 | ![Papan kehadiran desktop](docs/evidence/02-desktop-populated.png) | ![Tampilan mobile](docs/evidence/05-mobile-375-populated.png) |
 
 Bukti lain ada di [`docs/evidence/`](docs/evidence/).
-
-## Menjalankan
 
 Prasyarat: Node.js 20 atau lebih baru dan npm.
 
