@@ -18,9 +18,9 @@ Prasyarat: aplikasi terbuka di `http://127.0.0.1:4173` dan `localStorage` kosong
 
 | ID | Judul | Langkah | Hasil diharapkan | Status |
 | --- | --- | --- | --- | --- |
-| TC-001 | QR valid mencatat kehadiran dan memenuhi target respons | Isi `QR-2026-0001`, klik Catat kehadiran | Status sukses berisi Budi Santoso; 1 baris; hadir 1; antrean 1; target respons terpenuhi; respons kurang dari 2000 ms | Lulus |
-| TC-002 | Kode dicocokkan tanpa membedakan huruf besar dan kecil | Isi `qr-2026-0005`, submit | Rizky Ramadhan tercatat dengan kode `QR-2026-0005` | Lulus |
-| TC-M01 | Keadaan awal menampilkan empty state dan 50 peserta | Amati papan kehadiran dan penghitung peserta | Empty state terlihat; peserta terdaftar 50; hadir 0 | Lulus |
+| TC-001 | QR valid mencatat kehadiran dan memenuhi target respons | Isi `QR-2026-0001`, klik Catat kehadiran | Status sukses berisi Adi Anggraini; 1 baris; hadir 1; antrean 1; target respons terpenuhi; respons kurang dari 2000 ms | Lulus |
+| TC-002 | Kode dicocokkan tanpa membedakan huruf besar dan kecil | Isi `qr-2026-0005`, submit | Anisa Fauzi tercatat dengan kode `QR-2026-0005` | Lulus |
+| TC-M01 | Keadaan awal menampilkan empty state dan 108 peserta | Amati papan kehadiran dan penghitung peserta | Empty state terlihat; peserta terdaftar 108; hadir 0 | Lulus |
 | TC-M04 | Tombol Enter mengirim formulir | Isi `QR-2026-0002`, tekan Enter | Kehadiran tercatat tanpa klik tombol | Lulus |
 
 ## TS-02 Validasi input
@@ -40,7 +40,7 @@ Prasyarat: aplikasi terbuka dan `localStorage` kosong.
 | ID | Judul | Langkah | Hasil diharapkan | Status |
 | --- | --- | --- | --- | --- |
 | TC-005 | Pemindaian ganda tidak menambah baris | Check-in `QR-2026-0002`, lalu ulangi kode yang sama | Status warning berisi sudah tercatat; tetap 1 baris; hadir 1 | Lulus |
-| TC-010 | Daftar peserta stabil dan duplikat tetap ditolak setelah reload | Cek jumlah peserta, check-in `QR-2026-0009`, reload, check-in kode yang sama | Peserta tetap 50; pemindaian kedua warning; tetap 1 baris | Lulus |
+| TC-010 | Daftar peserta stabil dan duplikat tetap ditolak setelah reload | Cek jumlah peserta, check-in `QR-2026-0009`, reload, check-in kode yang sama | Peserta tetap 108; pemindaian kedua warning; tetap 1 baris | Lulus |
 
 ## TS-04 Persistensi data
 
@@ -48,7 +48,7 @@ Prasyarat: aplikasi terbuka dan `localStorage` kosong, kecuali TC-012 yang memak
 
 | ID | Judul | Langkah | Hasil diharapkan | Status |
 | --- | --- | --- | --- | --- |
-| TC-008 | Kehadiran dan antrean bertahan setelah reload | Check-in `QR-2026-0007`, muat ulang | 1 baris Fajar Nugroho; hadir 1; antrean 1; tombol sinkron aktif | Lulus |
+| TC-008 | Kehadiran dan antrean bertahan setelah halaman dimuat ulang | Check-in `QR-2026-0007`, muat ulang | 1 baris Ayu Hakim; hadir 1; antrean 1; tombol sinkron aktif | Lulus |
 | TC-009 | Status tersinkron tetap tersimpan | Check-in `QR-2026-0008`, sinkronkan, muat ulang | Baris tetap Tersinkron; antrean 0 | Lulus |
 | TC-012 | Kegagalan penyimpanan memunculkan error, bukan sukses | Modifikasi `Storage.prototype.setItem` agar melempar `QuotaExceededError` untuk kunci `qa-checkin-lab.*`, check-in `QR-2026-0001`, amati status, muat ulang | Status error berisi gagal disimpan ke perangkat; tidak ada klaim menunggu sinkronisasi; setelah reload 0 baris | Lulus |
 

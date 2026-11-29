@@ -10,7 +10,7 @@ Matriks ini menghubungkan kebutuhan, skenario, test case, dan bug. Tujuannya mem
 | R-02 | Sistem menolak kode kosong atau tidak dikenal | TS-02 | TC-003, TC-004 | - | Tertutup |
 | R-03 | Sistem menolak input sangat panjang dan tidak mengeksekusi HTML | TS-02 | TC-M05 | - | Tertutup |
 | R-04 | Satu peserta hanya dapat tercatat sekali | TS-03 | TC-005, TC-010 | - | Tertutup |
-| R-05 | Jumlah peserta terdaftar tetap 50 | TS-03 | TC-M01, TC-010 | - | Tertutup |
+| R-05 | Jumlah peserta terdaftar tetap 108 | TS-03 | TC-M01, TC-010 | - | Tertutup |
 | R-06 | Data kehadiran bertahan setelah halaman dimuat ulang | TS-04 | TC-008, TC-009 | BUG-001 | Tertutup |
 | R-07 | Kegagalan penyimpanan lokal terlihat oleh pengguna | TS-04 | TC-012 | BUG-001 | Tertutup |
 | R-08 | Check-in tetap dicatat saat offline dan masuk antrean | TS-05 | TC-006 | - | Tertutup |

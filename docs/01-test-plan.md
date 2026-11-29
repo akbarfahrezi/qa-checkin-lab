@@ -14,7 +14,7 @@
 
 ## 2. Tujuan
 
-Dokumen ini menjelaskan pendekatan pengujian untuk aplikasi demo check-in peserta seminar. Tujuan pengujian:
+Dokumen ini menjelaskan pendekatan pengujian untuk aplikasi demo check-in peserta PIR 2026. Tujuan pengujian:
 
 1. Memastikan alur check-in utama berjalan sesuai kebutuhan.
 2. Memverifikasi validasi input dan pencegahan data ganda.
@@ -111,7 +111,7 @@ Temuan dari sesi ini dicatat sebagai bug report, diperbaiki, lalu dijadikan tes 
 
 - Aplikasi dapat dijalankan dengan `npm run dev`.
 - Build TypeScript lulus tanpa error.
-- Data dummy 50 peserta tersedia.
+- Data peserta 108 baris tersedia di aplikasi.
 - Lingkungan Playwright dan browser siap.
 
 ## 8. Kriteria keluar
@@ -152,12 +152,12 @@ Pada proyek portofolio ini, ketiga peran dijalankan oleh penulis agar alur kerja
 | Sinkronisasi palsu memberi rasa aman berlebih | Pengguna mengira data aman | Perjelas bahwa cloud hanya simulasi di dokumentasi dan UI |
 | Tes rapuh terhadap perubahan UI | Hasil tidak stabil | Gunakan `data-testid` dan assertion berbasis peran atau teks |
 | Perbedaan browser | Perilaku berbeda di luar Chrome | Batasi klaim ke Chromium dan Chrome, jalankan CI di Chromium |
-| Data dummy mirip orang nyata | Salah tafsir | Gunakan organisasi fiktif dan disclaimer di UI serta dokumentasi |
+| Data peserta disamarkan | Salah tafsir | Pakai nama fiktif, organisasi umum, dan disclaimer di UI serta dokumentasi |
 | Waktu respons bergantung perangkat | Target 2 detik tidak konsisten | Ukur di perangkat, tampilkan metrik, jangan jadikan syarat mutlak lintas mesin |
 
 ## 12. Deliverable
 
-- Aplikasi demo dan data dummy.
+- Aplikasi demo dan data peserta yang disamarkan.
 - 13 tes otomatis Playwright.
 - Test plan, skenario, test case CSV dan Markdown.
 - 3 bug report dengan bukti tangkapan layar atau log.

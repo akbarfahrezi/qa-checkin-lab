@@ -2,7 +2,7 @@
   "name": "qa-checkin-lab",
   "private": true,
   "version": "1.0.0",
-  "description": "Lab QA check-in seminar: aplikasi demo, dokumentasi pengujian, dan otomasi Playwright dengan data dummy.",
+  "description": "Lab QA check-in PIR 2026: aplikasi demo, dokumentasi pengujian, dan otomasi Playwright dengan 108 peserta yang disamarkan.",
   "type": "module",
   "scripts": {
     "dev": "vite",

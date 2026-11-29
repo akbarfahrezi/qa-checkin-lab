@@ -2,17 +2,17 @@
 
 [![QA](https://github.com/akbarfahrezi/qa-checkin-lab/actions/workflows/qa.yml/badge.svg)](https://github.com/akbarfahrezi/qa-checkin-lab/actions/workflows/qa.yml)
 
-Lab QA untuk alur check-in peserta seminar. Repo ini berisi aplikasi demo dengan data dummy, dokumentasi pengujian lengkap, dan otomasi end-to-end memakai Playwright.
+Lab QA untuk alur check-in peserta PIR 2026. Repo ini berisi aplikasi demo dengan 108 peserta yang disamarkan, dokumentasi pengujian lengkap, dan otomasi end-to-end memakai Playwright.
 
 Tujuannya bukan sekadar mengumpulkan test case, tetapi menunjukkan alur kerja QA dari perencanaan, eksekusi, penemuan bug, perbaikan, sampai verifikasi ulang.
 
 ## Isi repo
 
 - Aplikasi demo check-in berbasis Vite dan TypeScript, tanpa backend.
-- 50 peserta dummy dengan nama dan organisasi fiktif.
+- 108 peserta dengan nama, organisasi, dan pekerjaan yang sudah disamarkan.
 - 13 tes otomatis Playwright yang semuanya lulus.
 - Dokumen QA: test plan, skenario, test case, bug report, checklist regresi, traceability matrix, dan test summary report.
-- 3 temuan bug nyata beserta bukti dan verifikasi perbaikannya.
+- 3 bug beserta bukti dan verifikasi perbaikannya.
 
 ## Screenshot
 
@@ -21,6 +21,8 @@ Tujuannya bukan sekadar mengumpulkan test case, tetapi menunjukkan alur kerja QA
 | ![Papan kehadiran desktop](docs/evidence/02-desktop-populated.png) | ![Tampilan mobile](docs/evidence/05-mobile-375-populated.png) |
 
 Bukti lain ada di [`docs/evidence/`](docs/evidence/).
+
+## Menjalankan
 
 Prasyarat: Node.js 20 atau lebih baru dan npm.
 
@@ -53,7 +55,7 @@ $env:CI=1; npx playwright test
 ```text
 qa-checkin-lab/
 ├─ .github/workflows/qa.yml     # CI: build, tes, unggah laporan
-├─ data/participants.csv        # data dummy dalam format CSV
+├─ data/participants.csv        # data peserta dalam format CSV
 ├─ docs/                        # dokumentasi QA dan bukti
 │  ├─ evidence/                 # tangkapan layar
 │  ├─ 01-test-plan.md
@@ -64,10 +66,10 @@ qa-checkin-lab/
 │  ├─ 05-regression-checklist.md
 │  ├─ 06-traceability-matrix.md
 │  ├─ 07-test-summary-report.md
-│  └─ 08-dummy-data.md
+│  └─ 08-data-peserta.md
 ├─ public/robots.txt
 ├─ src/
-│  ├─ data/participants.json    # sumber data dummy
+│  ├─ data/participants.json    # sumber data peserta
 │  ├─ main.ts                   # logika check-in, offline, sinkronisasi
 │  └─ styles.css                # desain dan layout responsif
 ├─ tests/
@@ -92,7 +94,7 @@ qa-checkin-lab/
 | [05-regression-checklist](docs/05-regression-checklist.md) | Checklist regresi dan smoke test |
 | [06-traceability-matrix](docs/06-traceability-matrix.md) | Keterlacakan kebutuhan ke test case dan bug |
 | [07-test-summary-report](docs/07-test-summary-report.md) | Ringkasan eksekusi, metrik, dan kesimpulan |
-| [08-dummy-data](docs/08-dummy-data.md) | Penjelasan data dummy dan cara reset |
+| [08-data-peserta](docs/08-data-peserta.md) | Asal data, proses penyamaran, dan cara reset |
 
 ## Cakupan otomasi
 
@@ -116,9 +118,9 @@ Hasil terakhir: **13 dari 13 lulus** dalam 8,7 detik.
 
 Detail lengkap ada di [04-bug-reports.md](docs/04-bug-reports.md).
 
-## Data dummy
+## Data peserta
 
-Seluruh nama orang, organisasi, dan kode peserta adalah fiktif. Tidak ada data pribadi nyata. Data sumber ada di `src/data/participants.json`, salinan CSV ada di `data/participants.csv`. Penjelasan lengkap ada di [08-dummy-data.md](docs/08-dummy-data.md).
+Data berasal dari daftar pendaftaran PIR 2026. Nama, NIK, email, nomor HP, dan alamat tidak disertakan. Nama diganti nama fiktif, instansi diringkas menjadi jenis dan kota, dan pekerjaan dinormalisasi. Data aplikasi ada di `src/data/participants.json`, salinan CSV ada di `data/participants.csv`. Penjelasan lengkap ada di [08-data-peserta.md](docs/08-data-peserta.md).
 
 ## CI
 

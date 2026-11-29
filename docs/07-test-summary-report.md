@@ -62,7 +62,7 @@ Catatan: eksekusi pertama sebelum perbaikan menjalankan 11 tes dan semuanya lulu
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| Empty state dan 50 peserta terdaftar | Lulus |
+| Empty state dan 108 peserta terdaftar | Lulus |
 | Reset dengan Batal mempertahankan data | Lulus |
 | Reset dengan OK menghapus data | Lulus |
 | Enter mengirim formulir | Lulus |

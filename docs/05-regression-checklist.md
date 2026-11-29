@@ -14,7 +14,7 @@ Checklist ini dipakai sebelum perubahan dianggap selesai dan sebelum rilis. Semu
 | Item | Langkah | Hasil |
 | --- | --- | --- |
 | [x] Halaman terbuka | Buka URL utama | Judul dan formulir tampil, tidak ada layar kosong |
-| [x] Data awal | Amati penghitung peserta | 50 peserta terdaftar, 0 hadir, empty state terlihat |
+| [x] Data awal | Amati penghitung peserta | 108 peserta terdaftar, 0 hadir, empty state terlihat |
 | [x] Check-in dasar | Check-in `QR-2026-0001` | 1 baris, status sukses, hadir 1 |
 | [x] Validasi dasar | Submit kode kosong | Status error, tidak ada baris baru |
 | [x] Reload | Muat ulang setelah check-in | Data tetap ada |

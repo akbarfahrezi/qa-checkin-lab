@@ -7,6 +7,7 @@ type Participant = {
   organization: string;
   code: string;
   role: string;
+  job: string;
 };
 
 type Attendance = {
@@ -14,6 +15,7 @@ type Attendance = {
   participantId: string;
   name: string;
   organization: string;
+  job: string;
   code: string;
   scannedAt: number;
   responseMs: number;
@@ -158,7 +160,9 @@ function renderRows(): void {
     name.textContent = record.name;
     const organization = document.createElement("span");
     organization.className = "cell__org";
-    organization.textContent = record.organization;
+    organization.textContent = record.job && record.job !== "Tidak Disebutkan"
+      ? `${record.organization} · ${record.job}`
+      : record.organization;
     person.append(name, organization);
 
     const code = document.createElement("td");
@@ -251,6 +255,7 @@ function handleCheckIn(event: SubmitEvent): void {
     participantId: participant.id,
     name: participant.name,
     organization: participant.organization,
+    job: participant.job,
     code: participant.code,
     scannedAt: Date.now(),
     responseMs: 0,

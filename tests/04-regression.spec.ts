@@ -12,7 +12,7 @@ test.describe("Regresi dan ketahanan data", () => {
 
     await page.reload();
     await expect(page.getByTestId("attendance-row")).toHaveCount(1);
-    await expect(page.getByTestId("attendance-row")).toContainText("Fajar Nugroho");
+    await expect(page.getByTestId("attendance-row")).toContainText("Ayu Hakim");
     await expect(page.getByTestId("present-count")).toHaveText("1");
     await expect(page.getByTestId("queue-count")).toHaveText("1");
     await expect(page.getByTestId("sync-button")).toBeEnabled();
@@ -30,11 +30,11 @@ test.describe("Regresi dan ketahanan data", () => {
   });
 
   test("TC-010 daftar peserta tidak berubah dan pemindaian ganda tetap ditolak setelah muat ulang", async ({ page }) => {
-    await expect(page.getByTestId("registered-count")).toHaveText("50");
+    await expect(page.getByTestId("registered-count")).toHaveText("108");
 
     await checkIn(page, "QR-2026-0009");
     await page.reload();
-    await expect(page.getByTestId("registered-count")).toHaveText("50");
+    await expect(page.getByTestId("registered-count")).toHaveText("108");
 
     await checkIn(page, "QR-2026-0009");
     await expect(page.getByTestId("status-message")).toHaveAttribute("data-state", "warning");

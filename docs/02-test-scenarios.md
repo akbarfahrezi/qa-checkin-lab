@@ -41,7 +41,7 @@ Dokumen ini menghubungkan kebutuhan aplikasi dengan skenario pengujian. Rincian 
 
 **Pendekatan:** check-in kode yang sama dua kali, lalu ulangi setelah reload.
 
-**Hasil:** lulus. Pemindaian kedua menghasilkan status warning dan tidak menambah baris. Jumlah peserta tetap 50.
+**Hasil:** lulus. Pemindaian kedua menghasilkan status warning dan tidak menambah baris. Jumlah peserta tetap 108.
 
 ### TS-04 Persistensi data
 

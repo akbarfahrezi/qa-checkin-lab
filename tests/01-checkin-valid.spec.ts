@@ -10,9 +10,9 @@ test.describe("Check-in dengan QR valid", () => {
     await checkIn(page, "QR-2026-0001");
 
     await expect(page.getByTestId("status-message")).toHaveAttribute("data-state", "success");
-    await expect(page.getByTestId("status-message")).toContainText("Budi Santoso tercatat");
+    await expect(page.getByTestId("status-message")).toContainText("Adi Anggraini tercatat");
     await expect(page.getByTestId("attendance-row")).toHaveCount(1);
-    await expect(page.getByTestId("attendance-row")).toContainText("Budi Santoso");
+    await expect(page.getByTestId("attendance-row")).toContainText("Adi Anggraini");
     await expect(page.getByTestId("attendance-row")).toContainText("QR-2026-0001");
     await expect(page.getByTestId("present-count")).toHaveText("1");
     await expect(page.getByTestId("queue-count")).toHaveText("1");
@@ -31,7 +31,7 @@ test.describe("Check-in dengan QR valid", () => {
     await checkIn(page, "qr-2026-0005");
 
     await expect(page.getByTestId("attendance-row")).toHaveCount(1);
-    await expect(page.getByTestId("attendance-row")).toContainText("Rizky Ramadhan");
+    await expect(page.getByTestId("attendance-row")).toContainText("Anisa Fauzi");
     await expect(page.getByTestId("attendance-row")).toContainText("QR-2026-0005");
   });
 });

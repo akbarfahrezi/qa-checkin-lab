@@ -41,7 +41,7 @@ Pesan error yang jelas bahwa data gagal disimpan dan bisa hilang setelah reload.
 
 ### Hasil aktual sebelum perbaikan
 
-Pesan sukses: "Budi Santoso tercatat. Menunggu sinkronisasi ke cloud." Satu baris tampil. Setelah reload, 0 baris.
+Pesan sukses: "Adi Anggraini tercatat. Menunggu sinkronisasi ke cloud." Satu baris tampil. Setelah reload, 0 baris.
 
 ### Bukti
 
@@ -49,7 +49,7 @@ Log verifikasi sebelum perbaikan:
 
 ```json
 {
-  "status": "Budi Santoso tercatat. Menunggu sinkronisasi ke cloud.",
+  "status": "Adi Anggraini tercatat. Menunggu sinkronisasi ke cloud.",
   "rows": 1,
   "rowsAfterReload": 0
 }
