@@ -1,12 +1,12 @@
 # Checklist Regresi
 
-Checklist ini dipakai sebelum perubahan dianggap selesai dan sebelum rilis. Semua item di bawah sudah diverifikasi pada 28 November 2026.
+Checklist ini dipakai sebelum perubahan dianggap selesai. Semua item sudah dicek pada 28 November 2026.
 
 ## 1. Persiapan
 
 - [x] Dependency terpasang dengan `npm install`.
-- [x] Build lulus dengan `npm run build` tanpa error TypeScript.
-- [x] Server lokal berjalan di `http://127.0.0.1:4173`.
+- [x] Build lulus dengan `npm run build`, tanpa error TypeScript.
+- [x] Server lokal jalan di `http://127.0.0.1:4173`.
 - [x] `localStorage` dibersihkan sebelum skenario dimulai.
 
 ## 2. Smoke test
@@ -14,7 +14,7 @@ Checklist ini dipakai sebelum perubahan dianggap selesai dan sebelum rilis. Semu
 | Item | Langkah | Hasil |
 | --- | --- | --- |
 | [x] Halaman terbuka | Buka URL utama | Judul dan formulir tampil, tidak ada layar kosong |
-| [x] Data awal | Amati penghitung peserta | 108 peserta terdaftar, 0 hadir, empty state terlihat |
+| [x] Data awal | Lihat penghitung peserta | 108 peserta terdaftar, 0 hadir, empty state terlihat |
 | [x] Check-in dasar | Check-in `QR-2026-0001` | 1 baris, status sukses, hadir 1 |
 | [x] Validasi dasar | Submit kode kosong | Status error, tidak ada baris baru |
 | [x] Reload | Muat ulang setelah check-in | Data tetap ada |
@@ -28,13 +28,13 @@ Checklist ini dipakai sebelum perubahan dianggap selesai dan sebelum rilis. Semu
 - [x] Check-in dengan `setItem` yang melempar error menampilkan status error.
 - [x] Tidak ada pesan sukses palsu saat penyimpanan gagal.
 - [x] Setelah reload, data yang gagal disimpan memang tidak ada.
-- [x] Jalur sinkronisasi juga menampilkan error jika penyimpanan gagal.
+- [x] Jalur sinkronisasi juga menampilkan error kalau penyimpanan gagal.
 - [x] TC-012 lulus.
 
 ### BUG-002: toggle offline saat sinkronisasi
 
 - [x] Toggle offline nonaktif selama sinkronisasi.
-- [x] Toggle aktif kembali setelah sinkronisasi selesai.
+- [x] Toggle aktif lagi setelah sinkronisasi selesai.
 - [x] Status akhir tidak bertentangan.
 - [x] TC-013 lulus.
 - [x] TC-006 dan TC-011 tetap lulus.
@@ -69,7 +69,7 @@ Checklist ini dipakai sebelum perubahan dianggap selesai dan sebelum rilis. Semu
 - [x] Input 100 karakter dipotong pada tampilan pesan.
 - [x] Tag HTML pada input tidak dieksekusi.
 - [x] Tidak ada error console atau pageerror pada alur utama.
-- [x] Tidak ada data pribadi nyata di repo.
+- [x] Tidak ada data pribadi asli di repo.
 
 ## 6. Responsif dan aksesibilitas
 
@@ -91,9 +91,9 @@ npm run build
 npm test
 ```
 
-Hasil yang diharapkan: build sukses dan 13 tes lulus.
+Hasilnya: build sukses dan 13 tes lulus.
 
-## 8. Kriteria tanda tangan
+## 8. Status akhir
 
 | Kriteria | Status |
 | --- | --- |
@@ -101,7 +101,7 @@ Hasil yang diharapkan: build sukses dan 13 tes lulus.
 | Tidak ada bug High atau Medium terbuka | Ya |
 | Semua bug yang diperbaiki punya verifikasi | Ya |
 | Dokumentasi diperbarui | Ya |
-| Siap untuk demo publik | Ya |
+| Siap dipakai untuk demo publik | Ya |
 
 | Peran | Nama | Tanggal |
 | --- | --- | --- |

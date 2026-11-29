@@ -1,8 +1,8 @@
 # Test Case
 
-Versi 1.0, 28 November 2026. Total 22 test case: 13 otomatis dan 9 manual. Semua berstatus **Lulus** pada eksekusi terakhir.
+Versi 1.0, 28 November 2026. Ada 22 test case: 13 otomatis dan 9 manual. Semua lulus pada eksekusi terakhir.
 
-Versi mesin terbaca ada di [03-test-cases.csv](03-test-cases.csv).
+Versi CSV ada di [03-test-cases.csv](03-test-cases.csv).
 
 ## Ringkasan
 
@@ -107,6 +107,6 @@ Prasyarat: aplikasi berjalan di server lokal dengan `public/robots.txt`.
 ## Catatan eksekusi
 
 - Tes otomatis dijalankan dengan `npx playwright test` pada 28 November 2026 dan selesai dalam 8,7 detik.
-- Tes manual dijalankan lewat skrip Playwright sementara dan audit Lighthouse pada server lokal yang sama.
-- Skrip manual tidak disimpan di repo karena hanya alat bantu verifikasi. Hasilnya dicatat di dokumen ini dan di [07-test-summary-report.md](07-test-summary-report.md).
-- TC-012 dan TC-013 adalah tes regresi yang ditambahkan setelah BUG-001 dan BUG-002 diperbaiki.
+- Tes manual dijalankan lewat skrip Playwright sementara dan audit Lighthouse di server lokal yang sama.
+- Skrip manual tidak disimpan di repo karena hanya alat bantu. Hasilnya dicatat di sini dan di [07-test-summary-report.md](07-test-summary-report.md).
+- TC-012 dan TC-013 ditambahkan setelah BUG-001 dan BUG-002 diperbaiki.

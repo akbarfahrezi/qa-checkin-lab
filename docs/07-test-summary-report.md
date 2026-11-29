@@ -5,29 +5,29 @@
 | Atribut | Nilai |
 | --- | --- |
 | Proyek | qa-checkin-lab |
-| Dokumen | Test summary report |
+| Dokumen | Laporan hasil pengujian |
 | Versi | 1.0 |
 | Tanggal | 28 November 2026 |
 | Penulis | Muhammad Akbar Fahrezi |
 | Status | Final |
 
-## 2. Ringkasan eksekutif
+## 2. Ringkasan
 
-Pengujian mencakup alur check-in, validasi, duplikat, persistensi, offline dan sinkronisasi, reset, responsif, aksesibilitas, serta kualitas teknis. Sebanyak 22 test case dijalankan: 13 otomatis dan 9 manual. Setelah perbaikan tiga bug, seluruh test case lulus.
+Pengujian mencakup check-in, validasi, duplikat, persistensi, offline dan sinkronisasi, reset, responsif, aksesibilitas, serta kualitas teknis. Ada 22 test case: 13 otomatis dan 9 manual. Setelah tiga bug diperbaiki, semuanya lulus.
 
-Temuan utama berasal dari sesi eksplorasi, bukan dari tes otomatis awal. Dua bug fungsional nyata ditemukan pada penanganan kegagalan penyimpanan dan penguncian kontrol saat sinkronisasi. Keduanya kini dilindungi tes regresi permanen.
+Bug lebih dulu ketemu dari sesi eksplorasi, bukan dari tes otomatis awal. Dua di antaranya ada pada penanganan kegagalan penyimpanan dan penguncian kontrol saat sinkronisasi. Keduanya sekarang punya tes regresi permanen.
 
-## 3. Lingkup yang dieksekusi
+## 3. Yang diuji
 
 - Check-in kode valid, tidak valid, kosong, duplikat, dan variasi huruf.
 - Penyimpanan lokal, reload, dan kegagalan menulis.
 - Mode offline, antrean, dan sinkronisasi manual.
 - Reset data dengan Batal dan OK.
-- Layout pada 320, 360, 375, 414, 768, dan 1024 piksel.
+- Tampilan pada 320, 360, 375, 414, 768, dan 1024 piksel.
 - Audit Lighthouse untuk aksesibilitas, praktik terbaik, dan SEO.
 - Pemantauan console dan pageerror.
 
-Tidak dieksekusi: backend nyata, pemindaian kamera, autentikasi, uji beban, dan uji keamanan menyeluruh. Alasannya dijelaskan di [01-test-plan.md](01-test-plan.md).
+Yang tidak diuji: backend sungguhan, pemindaian kamera, autentikasi, uji beban, dan uji keamanan menyeluruh. Alasannya ada di [01-test-plan.md](01-test-plan.md).
 
 ## 4. Lingkungan
 
@@ -56,7 +56,7 @@ Perintah: `npx playwright test`
 
 Durasi total: 8,7 detik dengan 4 worker.
 
-Catatan: eksekusi pertama sebelum perbaikan menjalankan 11 tes dan semuanya lulus. Tes tersebut tidak menangkap BUG-001 dan BUG-002 karena keduanya berada di jalur kegagalan dan race condition. Setelah perbaikan, TC-012 dan TC-013 ditambahkan sehingga total menjadi 13.
+Eksekusi awal sebelum perbaikan menjalankan 11 tes, semuanya lulus. 11 tes itu tidak menangkap BUG-001 dan BUG-002 karena keduanya ada di jalur kegagalan dan race condition. Setelah perbaikan, TC-012 dan TC-013 ditambahkan sehingga total menjadi 13.
 
 ## 6. Hasil manual
 
@@ -82,7 +82,7 @@ Catatan: eksekusi pertama sebelum perbaikan menjalankan 11 tes dan semuanya lulu
 | Best Practices | 100 |
 | SEO | 100 |
 
-Sebelum perbaikan BUG-003, skor SEO adalah 80 karena `robots.txt` tidak tersedia. Laporan sebelum perbaikan disimpan di [evidence/lighthouse-seo-80-sebelum-perbaikan.json](evidence/lighthouse-seo-80-sebelum-perbaikan.json).
+Sebelum BUG-003 diperbaiki, skor SEO 80 karena `robots.txt` tidak tersedia. Laporan lamanya ada di [evidence/lighthouse-seo-80-sebelum-perbaikan.json](evidence/lighthouse-seo-80-sebelum-perbaikan.json).
 
 ### Responsif
 
@@ -95,22 +95,22 @@ Sebelum perbaikan BUG-003, skor SEO adalah 80 karena `robots.txt` tidak tersedia
 | 768 | 768 | 768 | Tidak |
 | 1024 | 1024 | 1024 | Tidak |
 
-## 8. Cacat
+## 8. Bug
 
 | ID | Tingkat | Ringkasan | Status |
 | --- | --- | --- | --- |
-| BUG-001 | High | Kegagalan penyimpanan lokal tertutup pesan sukses, data hilang setelah reload | Fixed, Verified |
-| BUG-002 | Medium | Toggle offline dapat diubah saat sinkronisasi berjalan | Fixed, Verified |
-| BUG-003 | Low | robots.txt tidak tersedia, SEO 80 | Fixed, Verified |
+| BUG-001 | High | Penyimpanan gagal, tapi pesannya sukses. Data hilang setelah reload | Diperbaiki, terverifikasi |
+| BUG-002 | Medium | Toggle offline bisa diubah saat sinkronisasi jalan | Diperbaiki, terverifikasi |
+| BUG-003 | Low | robots.txt tidak ada, SEO 80 | Diperbaiki, terverifikasi |
 
-Tidak ada cacat terbuka. Rincian ada di [04-bug-reports.md](04-bug-reports.md).
+Tidak ada bug terbuka. Rincian ada di [04-bug-reports.md](04-bug-reports.md).
 
 ## 9. Metrik
 
 | Metrik | Nilai |
 | --- | --- |
 | Test case dirancang | 22 |
-| Test case dieksekusi | 22 |
+| Test case dijalankan | 22 |
 | Test case lulus | 22 |
 | Test case gagal | 0 |
 | Tingkat kelulusan setelah perbaikan | 100% |
@@ -124,26 +124,26 @@ Tidak ada cacat terbuka. Rincian ada di [04-bug-reports.md](04-bug-reports.md).
 
 ## 10. Keterbatasan
 
-- Sinkronisasi cloud hanya simulasi memakai `localStorage`. Tidak ada jaringan, server, atau basis data nyata.
-- Pemindaian QR fisik dan kamera tidak diuji. Kode dimasukkan manual atau dipilih dari daftar.
-- Pengujian browser terbatas pada Chromium dan Chrome. Safari, Firefox, dan perangkat fisik belum diuji.
-- Performa diukur di satu mesin, sehingga angka milidetik bukan patokan lintas perangkat.
-- Uji beban, stres, dan keamanan menyeluruh berada di luar ruang lingkup.
+- Sinkronisasi cloud hanya simulasi memakai `localStorage`. Tidak ada jaringan, server, atau basis data sungguhan.
+- QR fisik dan kamera tidak diuji. Kode dimasukkan manual atau dipilih dari daftar.
+- Pengujian browser terbatas di Chromium dan Chrome. Safari, Firefox, dan perangkat fisik belum dicoba.
+- Performa diukur di satu mesin, jadi angka milidetik bukan patokan lintas perangkat.
+- Uji beban, stres, dan keamanan menyeluruh di luar ruang lingkup.
 
 ## 11. Kesimpulan
 
-Aplikasi demo memenuhi kebutuhan fungsional yang ditetapkan dan siap dipakai sebagai bahan portofolio QA. Tiga bug nyata ditemukan, diperbaiki, dan diverifikasi. Dua di antaranya sekarang memiliki tes regresi otomatis. Dokumentasi, traceability, dan bukti audit tersedia dan dapat diperiksa ulang.
+Aplikasi demo memenuhi kebutuhan yang ditetapkan dan layak dipakai sebagai contoh portofolio QA. Tiga bug ditemukan, diperbaiki, dan dicek ulang. Dua di antaranya sekarang punya tes regresi otomatis. Dokumentasi, matriks, dan bukti audit bisa diperiksa ulang.
 
-Rekomendasi untuk pengembangan berikutnya:
+Untuk pengembangan berikutnya:
 
 1. Tambahkan pengujian lintas browser dengan Firefox dan WebKit.
-2. Pisahkan lapisan penyimpanan agar mudah diganti dengan API nyata.
-3. Tambahkan uji aksesibilitas otomatis seperti axe pada pipeline.
+2. Pisahkan lapisan penyimpanan supaya mudah diganti dengan API sungguhan.
+3. Tambahkan uji aksesibilitas otomatis seperti axe di pipeline.
 4. Tambahkan pengujian waktu respons dengan ambang yang disesuaikan per lingkungan.
 
-## 12. Artefak
+## 12. Bukti
 
-- Kode aplikasi dan tes di repo.
+- Kode aplikasi dan tes ada di repo.
 - Laporan HTML Playwright setelah `npm test`.
 - Tangkapan layar di [evidence/](evidence/).
 - Test case CSV di [03-test-cases.csv](03-test-cases.csv).

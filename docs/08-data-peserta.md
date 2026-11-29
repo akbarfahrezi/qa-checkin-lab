@@ -2,36 +2,36 @@
 
 ## 1. Tujuan
 
-Dataset ini berasal dari daftar pendaftaran PIR 2026 berisi 108 baris. Data asli memuat NIK, email, nomor HP, domisili, dan instansi. Repo ini publik, jadi seluruh identitas langsung dibuang sebelum data masuk ke aplikasi.
+Data ini berasal dari daftar pendaftaran PIR 2026, 108 baris. Data aslinya berisi NIK, email, nomor HP, domisili, dan instansi. Karena repo-nya publik, identitas dibuang sebelum data masuk ke aplikasi.
 
-Yang dipertahankan hanya jumlah peserta dan sebaran pekerjaan. Nama, organisasi, dan kode dibuat ulang.
+Yang dipertahankan cuma jumlah peserta dan sebaran pekerjaan. Nama, organisasi, dan kode dibuat ulang.
 
 ## 2. Apa yang diubah
 
-| Data asli | Perlakuan |
+| Data asli | Yang dilakukan |
 | --- | --- |
-| Nama lengkap | Diganti nama fiktif. 36 nama depan dan 36 nama belakang diacak menjadi 108 nama unik. |
-| NIK | Dihapus. |
-| Email | Dihapus. |
-| Nomor HP | Dihapus. |
-| Domisili | Diringkas menjadi kota atau wilayah. Alamat jalan dibuang. |
-| Instansi | Digeneralisasi menjadi jenis fasilitas dan kota, misalnya `Rumah Sakit Samarinda`. |
-| Pekerjaan | Dinormalisasi ke lima kategori. |
+| Nama lengkap | Diganti nama fiktif. 36 nama depan dan 36 nama belakang dipasangkan jadi 108 nama unik. |
+| NIK | Dibuang. |
+| Email | Dibuang. |
+| Nomor HP | Dibuang. |
+| Domisili | Diringkas jadi kota atau wilayah. Alamat jalan dibuang. |
+| Instansi | Diringkas jadi jenis fasilitas dan kota, misalnya `Rumah Sakit Samarinda`. |
+| Pekerjaan | Diseragamkan jadi lima kategori. |
 
-Tidak ada satu pun nilai asli dari kolom NIK, email, nomor HP, atau alamat yang tersimpan di repo.
+Nilai asli dari kolom NIK, email, nomor HP, dan alamat tidak ada di repo.
 
 ## 3. Komposisi
 
 | Atribut | Nilai |
 | --- | --- |
 | Jumlah peserta | 108 |
-| Peran | `Peserta` untuk semua baris |
+| Peran | `Peserta` di semua baris |
 | Organisasi unik | 23 |
 | Format kode | `QR-2026-0001` sampai `QR-2026-0108` |
 | Sumber utama | `src/data/participants.json` |
 | Salinan CSV | `data/participants.csv` |
 
-Sebaran pekerjaan:
+Jumlah per pekerjaan:
 
 | Pekerjaan | Jumlah |
 | --- | --- |
@@ -41,7 +41,7 @@ Sebaran pekerjaan:
 | Perawat | 9 |
 | Dokter Spesialis | 2 |
 
-Sebaran jenis organisasi:
+Jumlah per jenis organisasi:
 
 | Jenis | Jumlah |
 | --- | --- |
@@ -52,7 +52,7 @@ Sebaran jenis organisasi:
 | Klinik | 6 |
 | Puskesmas | 6 |
 
-Angka pada tabel jenis organisasi mengikuti kategori hasil generalisasi. Peserta tanpa instansi menjadi `Peserta Mandiri`.
+Jenis diambil dari hasil pengelompokan instansi. Peserta tanpa instansi masuk `Peserta Mandiri`.
 
 ## 4. Struktur data
 
@@ -63,7 +63,7 @@ Angka pada tabel jenis organisasi mengikuti kategori hasil generalisasi. Peserta
 | `organization` | string | `Rumah Sakit Samarinda` | Jenis fasilitas dan kota |
 | `code` | string | `QR-2026-0001` | Kode check-in, unik |
 | `role` | string | `Peserta` | Selalu `Peserta` |
-| `job` | string | `Dokter Umum` | Pekerjaan hasil normalisasi |
+| `job` | string | `Dokter Umum` | Pekerjaan yang sudah diseragamkan |
 
 ## 5. Contoh data
 
@@ -108,20 +108,20 @@ Daftar lengkap ada di [data/participants.csv](../data/participants.csv).
 22. Fasilitas Kesehatan Luar Kaltim
 23. Peserta Mandiri
 
-Nama kota hanya dipakai untuk memberi konteks wilayah. Tidak ada nama rumah sakit, kampus, atau klinik asli yang ditampilkan.
+Nama kota hanya dipakai untuk menunjukkan wilayah. Nama rumah sakit, kampus, atau klinik asli tidak ditampilkan.
 
 ## 7. Cara memakai data
 
 - Aplikasi memuat `src/data/participants.json` saat build.
-- Kolom input kode QR menampilkan daftar saran dari seluruh kode peserta.
-- Untuk pengujian cepat, gunakan `QR-2026-0001` sampai `QR-2026-0005`.
+- Kolom kode QR menampilkan saran dari seluruh kode peserta.
+- Untuk coba cepat, pakai `QR-2026-0001` sampai `QR-2026-0005`.
 - Untuk menguji duplikat, check-in kode yang sama dua kali.
-- Untuk menguji kode tidak dikenal, gunakan `QR-9999-TIDAK-ADA`.
-- CSV dapat diimpor ke spreadsheet atau alat manajemen tes.
+- Untuk menguji kode tidak dikenal, pakai `QR-9999-TIDAK-ADA`.
+- CSV bisa dibuka di spreadsheet atau alat manajemen tes.
 
 ## 8. Reset data latihan
 
-Tombol **Reset data latihan** di footer menghapus data kehadiran setelah konfirmasi, lalu memuat ulang halaman. Data peserta tidak berubah karena berasal dari file aplikasi, bukan dari `localStorage`.
+Tombol **Reset data latihan** di footer menghapus kehadiran setelah konfirmasi, lalu memuat ulang halaman. Data peserta tidak berubah karena berasal dari file aplikasi, bukan dari `localStorage`.
 
 Kunci penyimpanan yang dipakai:
 
@@ -139,11 +139,11 @@ localStorage.removeItem("qa-checkin-lab.cloud.v1");
 location.reload();
 ```
 
-## 9. Aturan saat memperbarui data
+## 9. Kalau data diperbarui
 
 1. Jangan menyalin nama, NIK, email, nomor HP, atau alamat asli ke repo.
-2. Ganti nama dengan nama fiktif dan pastikan tetap unik.
-3. Ringkas instansi menjadi jenis dan kota.
+2. Ganti nama dengan nama fiktif yang unik.
+3. Ringkas instansi jadi jenis dan kota.
 4. Jaga format kode `QR-2026-NNNN` dan pastikan unik.
 5. Perbarui `src/data/participants.json` dan `data/participants.csv` bersamaan.
-6. Jalankan `npm test` untuk memastikan jumlah peserta dan alur check-in tetap sesuai.
+6. Jalankan `npm test` supaya jumlah peserta dan alur check-in tetap sesuai.

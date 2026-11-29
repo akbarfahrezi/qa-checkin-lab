@@ -2,17 +2,17 @@
 
 [![QA](https://github.com/akbarfahrezi/qa-checkin-lab/actions/workflows/qa.yml/badge.svg)](https://github.com/akbarfahrezi/qa-checkin-lab/actions/workflows/qa.yml)
 
-Lab QA untuk alur check-in peserta PIR 2026. Repo ini berisi aplikasi demo dengan 108 peserta yang disamarkan, dokumentasi pengujian lengkap, dan otomasi end-to-end memakai Playwright.
+Lab QA untuk alur check-in PIR 2026. Isinya aplikasi demo dengan 108 peserta yang disamarkan, dokumentasi pengujian, dan 13 tes otomatis Playwright.
 
-Tujuannya bukan sekadar mengumpulkan test case, tetapi menunjukkan alur kerja QA dari perencanaan, eksekusi, penemuan bug, perbaikan, sampai verifikasi ulang.
+Di repo ini alur QA dijalankan dari awal: susun rencana, tulis test case, cari bug, perbaiki, lalu cek ulang lewat regresi.
 
 ## Isi repo
 
 - Aplikasi demo check-in berbasis Vite dan TypeScript, tanpa backend.
-- 108 peserta dengan nama, organisasi, dan pekerjaan yang sudah disamarkan.
-- 13 tes otomatis Playwright yang semuanya lulus.
-- Dokumen QA: test plan, skenario, test case, bug report, checklist regresi, traceability matrix, dan test summary report.
-- 3 bug beserta bukti dan verifikasi perbaikannya.
+- 108 peserta dengan nama, instansi, dan pekerjaan yang sudah disamarkan.
+- 13 tes Playwright, semuanya lulus.
+- Dokumen QA: test plan, skenario, test case, bug report, checklist regresi, traceability matrix, dan laporan hasil.
+- 3 bug, lengkap dengan bukti dan verifikasi perbaikannya.
 
 ## Screenshot
 
@@ -24,25 +24,25 @@ Bukti lain ada di [`docs/evidence/`](docs/evidence/).
 
 ## Menjalankan
 
-Prasyarat: Node.js 20 atau lebih baru dan npm.
+Butuh Node.js 20 ke atas dan npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Aplikasi berjalan di `http://127.0.0.1:4173`.
+Aplikasi terbuka di `http://127.0.0.1:4173`.
 
 Perintah lain:
 
 ```bash
-npm run build        # typecheck TypeScript lalu build produksi
+npm run build        # cek tipe TypeScript lalu build produksi
 npm test             # jalankan 13 tes Playwright
 npm run test:headed  # jalankan tes dengan browser terlihat
 npm run report       # buka laporan HTML Playwright
 ```
 
-Secara default tes lokal memakai Google Chrome yang terpasang (`channel: "chrome"`). Jika Chrome tidak tersedia, pasang Chromium bawaan Playwright lalu jalankan tes dalam mode CI:
+Tes lokal memakai Google Chrome yang terpasang (`channel: "chrome"`). Kalau Chrome tidak ada, pasang Chromium bawaan Playwright lalu jalankan dengan mode CI:
 
 ```bash
 npx playwright install chromium
@@ -86,15 +86,15 @@ qa-checkin-lab/
 
 | Dokumen | Isi |
 | --- | --- |
-| [01-test-plan](docs/01-test-plan.md) | Tujuan, ruang lingkup, strategi, kriteria masuk dan keluar, risiko |
-| [02-test-scenarios](docs/02-test-scenarios.md) | 10 skenario pengujian dan hubungannya dengan test case |
-| [03-test-cases](docs/03-test-cases.md) | 22 test case dalam bentuk tabel yang mudah dibaca |
+| [01-test-plan](docs/01-test-plan.md) | Tujuan, ruang lingkup, strategi, syarat mulai dan selesai, risiko |
+| [02-test-scenarios](docs/02-test-scenarios.md) | 10 skenario pengujian dan kaitannya dengan test case |
+| [03-test-cases](docs/03-test-cases.md) | 22 test case dalam tabel |
 | [03-test-cases.csv](docs/03-test-cases.csv) | Versi CSV untuk diimpor ke alat manajemen tes |
 | [04-bug-reports](docs/04-bug-reports.md) | 3 bug dengan langkah reproduksi, bukti, dan verifikasi |
 | [05-regression-checklist](docs/05-regression-checklist.md) | Checklist regresi dan smoke test |
-| [06-traceability-matrix](docs/06-traceability-matrix.md) | Keterlacakan kebutuhan ke test case dan bug |
-| [07-test-summary-report](docs/07-test-summary-report.md) | Ringkasan eksekusi, metrik, dan kesimpulan |
-| [08-data-peserta](docs/08-data-peserta.md) | Asal data, proses penyamaran, dan cara reset |
+| [06-traceability-matrix](docs/06-traceability-matrix.md) | Hubungan kebutuhan, test case, dan bug |
+| [07-test-summary-report](docs/07-test-summary-report.md) | Hasil eksekusi, metrik, dan kesimpulan |
+| [08-data-peserta](docs/08-data-peserta.md) | Asal data, cara penyamaran, dan reset |
 
 ## Cakupan otomasi
 
@@ -108,23 +108,23 @@ qa-checkin-lab/
 
 Hasil terakhir: **13 dari 13 lulus** dalam 8,7 detik.
 
-## Temuan bug
+## Bug yang ditemukan
 
 | ID | Tingkat | Ringkasan | Status |
 | --- | --- | --- | --- |
-| BUG-001 | High | Kegagalan penyimpanan lokal tertutup pesan sukses, data hilang setelah reload | Diperbaiki, diverifikasi TC-012 |
-| BUG-002 | Medium | Toggle offline masih bisa diubah saat sinkronisasi berjalan | Diperbaiki, diverifikasi TC-013 |
-| BUG-003 | Low | `robots.txt` tidak tersedia sehingga skor SEO Lighthouse 80 | Diperbaiki, diverifikasi Lighthouse SEO 100 |
+| BUG-001 | High | Penyimpanan gagal, tapi pesannya sukses. Data hilang setelah reload | Diperbaiki, dicek TC-012 |
+| BUG-002 | Medium | Toggle offline masih bisa diubah saat sinkronisasi jalan | Diperbaiki, dicek TC-013 |
+| BUG-003 | Low | `robots.txt` tidak ada, skor SEO Lighthouse 80 | Diperbaiki, SEO jadi 100 |
 
-Detail lengkap ada di [04-bug-reports.md](docs/04-bug-reports.md).
+Rincian ada di [04-bug-reports.md](docs/04-bug-reports.md).
 
 ## Data peserta
 
-Data berasal dari daftar pendaftaran PIR 2026. Nama, NIK, email, nomor HP, dan alamat tidak disertakan. Nama diganti nama fiktif, instansi diringkas menjadi jenis dan kota, dan pekerjaan dinormalisasi. Data aplikasi ada di `src/data/participants.json`, salinan CSV ada di `data/participants.csv`. Penjelasan lengkap ada di [08-data-peserta.md](docs/08-data-peserta.md).
+Datanya berasal dari pendaftaran PIR 2026. NIK, email, nomor HP, dan alamat tidak ikut. Nama diganti fiktif, instansi diringkas jadi jenis dan kota, pekerjaan diseragamkan. Data aplikasi ada di `src/data/participants.json`, salinan CSV ada di `data/participants.csv`. Penjelasannya ada di [08-data-peserta.md](docs/08-data-peserta.md).
 
 ## CI
 
-Workflow [`.github/workflows/qa.yml`](.github/workflows/qa.yml) berjalan pada setiap push ke `main` dan setiap pull request. Langkahnya: instal dependency, pasang Chromium, build, jalankan tes, lalu unggah laporan Playwright sebagai artifact.
+Workflow [`.github/workflows/qa.yml`](.github/workflows/qa.yml) jalan tiap push ke `main` dan tiap pull request. Urutannya: pasang dependency, pasang Chromium, build, jalankan tes, lalu unggah laporan Playwright sebagai artifact.
 
 ## Lisensi
 

@@ -14,17 +14,17 @@
 
 ## 2. Tujuan
 
-Dokumen ini menjelaskan pendekatan pengujian untuk aplikasi demo check-in peserta PIR 2026. Tujuan pengujian:
+Dokumen ini menjelaskan cara pengujian aplikasi demo check-in PIR 2026. Fokusnya:
 
-1. Memastikan alur check-in utama berjalan sesuai kebutuhan.
-2. Memverifikasi validasi input dan pencegahan data ganda.
-3. Menguji ketahanan data lokal, mode offline, dan sinkronisasi.
-4. Menemukan cacat nyata, memperbaikinya, lalu memverifikasi perbaikan lewat tes regresi.
-5. Menjaga kualitas non-fungsional dasar: responsif, aksesibilitas, dan tidak ada error console.
+1. Cek alur check-in utama sesuai kebutuhan.
+2. Uji validasi input dan cegah data ganda.
+3. Uji penyimpanan lokal, mode offline, dan sinkronisasi.
+4. Cari bug, perbaiki, lalu pasang tes regresi supaya tidak muncul lagi.
+5. Cek tampilan responsif, aksesibilitas, dan console.
 
 ## 3. Ruang lingkup
 
-### 3.1 Termasuk
+### 3.1 Yang diuji
 
 - Check-in dengan kode QR valid, tidak valid, kosong, dan duplikat.
 - Pencocokan kode tanpa membedakan huruf besar dan kecil.
@@ -36,14 +36,14 @@ Dokumen ini menjelaskan pendekatan pengujian untuk aplikasi demo check-in pesert
 - Audit aksesibilitas, praktik terbaik, dan SEO dengan Lighthouse.
 - Penanganan kegagalan penyimpanan dan input berbahaya.
 
-### 3.2 Tidak termasuk
+### 3.2 Yang tidak diuji
 
-- Backend, API, basis data, dan sinkronisasi cloud nyata. Sinkronisasi disimulasikan di memori dan `localStorage`.
+- Backend, API, basis data, dan sinkronisasi cloud sungguhan. Sinkronisasi cuma simulasi di memori dan `localStorage`.
 - Pemindaian kamera dan pembacaan QR fisik. Kode dimasukkan manual atau dipilih dari daftar.
 - Autentikasi, otorisasi, dan manajemen pengguna.
-- Pengujian beban, stres, dan keamanan menyeluruh.
-- Pengujian lintas browser selain Chromium dan Chrome.
-- Pengujian perangkat fisik nyata.
+- Uji beban, stres, dan keamanan menyeluruh.
+- Browser selain Chromium dan Chrome.
+- Perangkat fisik.
 
 ## 4. Referensi
 
@@ -70,9 +70,9 @@ Dokumen ini menjelaskan pendekatan pengujian untuk aplikasi demo check-in pesert
 
 ## 6. Strategi pengujian
 
-### 6.1 Pengujian otomatis
+### 6.1 Tes otomatis
 
-Tes end-to-end Playwright dijalankan pada Chromium dengan viewport desktop. Empat berkas spec mencakup alur utama, validasi, offline dan sinkronisasi, serta regresi. Tes memakai `data-testid` agar stabil terhadap perubahan gaya.
+Tes end-to-end Playwright jalan di Chromium dengan viewport desktop. Empat berkas spec mencakup alur utama, validasi, offline dan sinkronisasi, serta regresi. Tes memakai `data-testid` supaya tidak mudah rusak saat gaya diubah.
 
 Perintah:
 
@@ -80,45 +80,45 @@ Perintah:
 npm test
 ```
 
-### 6.2 Pengujian eksplorasi manual
+### 6.2 Eksplorasi manual
 
-Sesi eksplorasi dilakukan untuk mencari kondisi tepi yang tidak tercakup tes otomatis, antara lain:
+Eksplorasi dipakai untuk mencari kondisi tepi yang belum kena tes otomatis, antara lain:
 
-- Kegagalan `localStorage.setItem` karena kuota penuh.
-- Perubahan toggle offline tepat saat sinkronisasi berjalan.
+- `localStorage.setItem` gagal karena kuota penuh.
+- Toggle offline diubah tepat saat sinkronisasi jalan.
 - Input sangat panjang dan karakter HTML.
-- Layout pada beberapa lebar layar.
+- Tampilan pada beberapa lebar layar.
 - Dialog reset: batal dan konfirmasi.
-- Tema terang dan gelap beserta persistensinya.
+- Tema terang dan gelap, termasuk setelah reload.
 
-Temuan dari sesi ini dicatat sebagai bug report, diperbaiki, lalu dijadikan tes regresi permanen.
+Semua temuan dicatat sebagai bug report, diperbaiki, lalu diberi tes regresi.
 
 ### 6.3 Pengujian non-fungsional
 
-- **Responsif:** pengukuran `scrollWidth` dibanding `innerWidth` pada 320, 360, 375, 414, 768, dan 1024 piksel.
+- **Responsif:** bandingkan `scrollWidth` dengan `innerWidth` pada 320, 360, 375, 414, 768, dan 1024 piksel.
 - **Aksesibilitas dan SEO:** audit Lighthouse pada build yang disajikan server lokal.
-- **Kebersihan runtime:** pendengar `console` dan `pageerror` selama alur utama.
+- **Kebersihan runtime:** pasang pendengar `console` dan `pageerror` selama alur utama.
 
 ### 6.4 Tingkat prioritas
 
 | Prioritas | Arti |
 | --- | --- |
-| P1 | Alur utama, kegagalan menghalangi check-in |
-| P2 | Validasi penting dan integritas data |
+| P1 | Alur utama. Kalau gagal, check-in tidak jalan |
+| P2 | Validasi dan integritas data |
 | P3 | Kenyamanan, tampilan, dan optimasi |
 
-## 7. Kriteria masuk
+## 7. Sebelum mulai
 
-- Aplikasi dapat dijalankan dengan `npm run dev`.
+- Aplikasi bisa dijalankan dengan `npm run dev`.
 - Build TypeScript lulus tanpa error.
 - Data peserta 108 baris tersedia di aplikasi.
-- Lingkungan Playwright dan browser siap.
+- Playwright dan browser siap.
 
-## 8. Kriteria keluar
+## 8. Selesai jika
 
-- Seluruh tes otomatis lulus.
-- Tidak ada bug terbuka dengan tingkat High atau Medium.
-- Setiap bug yang diperbaiki memiliki tes regresi atau bukti verifikasi.
+- Semua tes otomatis lulus.
+- Tidak ada bug High atau Medium yang belum diperbaiki.
+- Tiap bug yang diperbaiki punya tes regresi atau bukti verifikasi.
 - Tidak ada error console pada alur utama.
 - Lighthouse aksesibilitas dan praktik terbaik bernilai 100.
 - Dokumentasi dan traceability matrix lengkap.
@@ -127,11 +127,11 @@ Temuan dari sesi ini dicatat sebagai bug report, diperbaiki, lalu dijadikan tes 
 
 | Peran | Tanggung jawab |
 | --- | --- |
-| QA Engineer | Menyusun rencana, menulis test case, mengeksekusi, melaporkan bug, memverifikasi perbaikan |
-| Developer | Memperbaiki bug dan menyiapkan build |
-| Pemilik produk | Menentukan prioritas dan menerima hasil |
+| QA Engineer | Susun rencana, tulis test case, jalankan tes, laporkan bug, cek perbaikan |
+| Developer | Perbaiki bug dan siapkan build |
+| Pemilik produk | Tentukan prioritas dan terima hasil |
 
-Pada proyek portofolio ini, ketiga peran dijalankan oleh penulis agar alur kerja tetap utuh.
+Di proyek portofolio ini, ketiganya dijalankan satu orang supaya alurnya lengkap.
 
 ## 10. Jadwal pelaksanaan
 
@@ -142,25 +142,25 @@ Pada proyek portofolio ini, ketiga peran dijalankan oleh penulis agar alur kerja
 | Pelaporan | Mencatat 3 bug dengan bukti | 28 November 2026 |
 | Perbaikan | Memperbaiki bug di aplikasi | 28 November 2026 |
 | Regresi | Menambah TC-012 dan TC-013, menjalankan 13 tes | 28 November 2026 |
-| Penutupan | Test summary report dan publikasi repo | 28 November 2026 |
+| Penutupan | Laporan hasil dan publikasi repo | 28 November 2026 |
 
 ## 11. Risiko dan mitigasi
 
 | Risiko | Dampak | Mitigasi |
 | --- | --- | --- |
-| `localStorage` tidak tersedia atau penuh | Data hilang tanpa peringatan | Tangani kegagalan tulis dan tampilkan status error, diuji TC-012 |
-| Sinkronisasi palsu memberi rasa aman berlebih | Pengguna mengira data aman | Perjelas bahwa cloud hanya simulasi di dokumentasi dan UI |
-| Tes rapuh terhadap perubahan UI | Hasil tidak stabil | Gunakan `data-testid` dan assertion berbasis peran atau teks |
-| Perbedaan browser | Perilaku berbeda di luar Chrome | Batasi klaim ke Chromium dan Chrome, jalankan CI di Chromium |
-| Data peserta disamarkan | Salah tafsir | Pakai nama fiktif, organisasi umum, dan disclaimer di UI serta dokumentasi |
+| `localStorage` tidak tersedia atau penuh | Data hilang tanpa peringatan | Tangani kegagalan tulis dan tampilkan status error, dicek TC-012 |
+| Sinkronisasi palsu memberi rasa aman berlebih | Pengguna mengira data aman | Perjelas di UI dan docs bahwa cloud cuma simulasi |
+| Tes rapuh terhadap perubahan UI | Hasil tidak stabil | Pakai `data-testid` dan assertion berbasis peran atau teks |
+| Perbedaan browser | Perilaku beda di luar Chrome | Batasi klaim ke Chromium dan Chrome, jalankan CI di Chromium |
+| Data peserta disamarkan | Bisa disalahartikan sebagai data asli | Pakai nama fiktif, organisasi umum, dan disclaimer di UI serta docs |
 | Waktu respons bergantung perangkat | Target 2 detik tidak konsisten | Ukur di perangkat, tampilkan metrik, jangan jadikan syarat mutlak lintas mesin |
 
-## 12. Deliverable
+## 12. Yang diserahkan
 
 - Aplikasi demo dan data peserta yang disamarkan.
 - 13 tes otomatis Playwright.
 - Test plan, skenario, test case CSV dan Markdown.
 - 3 bug report dengan bukti tangkapan layar atau log.
 - Checklist regresi dan traceability matrix.
-- Test summary report.
+- Laporan hasil pengujian.
 - Workflow CI dan laporan HTML Playwright.

@@ -1,24 +1,24 @@
 # Traceability Matrix
 
-Matriks ini menghubungkan kebutuhan, skenario, test case, dan bug. Tujuannya memastikan tidak ada kebutuhan yang lolos tanpa pengujian.
+Matriks ini menghubungkan kebutuhan, skenario, test case, dan bug. Dipakai untuk melihat apakah ada kebutuhan yang belum kena tes.
 
 ## 1. Kebutuhan ke test case
 
 | ID | Kebutuhan | Skenario | Test case | Bug terkait | Status |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | Pengguna dapat check-in dengan kode peserta yang valid | TS-01 | TC-001, TC-002, TC-M04 | - | Tertutup |
+| R-01 | Pengguna bisa check-in dengan kode peserta yang valid | TS-01 | TC-001, TC-002, TC-M04 | - | Tertutup |
 | R-02 | Sistem menolak kode kosong atau tidak dikenal | TS-02 | TC-003, TC-004 | - | Tertutup |
 | R-03 | Sistem menolak input sangat panjang dan tidak mengeksekusi HTML | TS-02 | TC-M05 | - | Tertutup |
-| R-04 | Satu peserta hanya dapat tercatat sekali | TS-03 | TC-005, TC-010 | - | Tertutup |
+| R-04 | Satu peserta cukup tercatat sekali | TS-03 | TC-005, TC-010 | - | Tertutup |
 | R-05 | Jumlah peserta terdaftar tetap 108 | TS-03 | TC-M01, TC-010 | - | Tertutup |
-| R-06 | Data kehadiran bertahan setelah halaman dimuat ulang | TS-04 | TC-008, TC-009 | BUG-001 | Tertutup |
+| R-06 | Kehadiran bertahan setelah halaman dimuat ulang | TS-04 | TC-008, TC-009 | BUG-001 | Tertutup |
 | R-07 | Kegagalan penyimpanan lokal terlihat oleh pengguna | TS-04 | TC-012 | BUG-001 | Tertutup |
 | R-08 | Check-in tetap dicatat saat offline dan masuk antrean | TS-05 | TC-006 | - | Tertutup |
 | R-09 | Sinkronisasi manual mengirim antrean dan memperbarui status | TS-06 | TC-006, TC-007 | - | Tertutup |
-| R-10 | Mode tidak dapat diubah di tengah sinkronisasi | TS-06 | TC-013 | BUG-002 | Tertutup |
-| R-11 | Reset hanya menghapus data setelah konfirmasi | TS-07 | TC-M02, TC-M03 | - | Tertutup |
+| R-10 | Mode tidak bisa diubah di tengah sinkronisasi | TS-06 | TC-013 | BUG-002 | Tertutup |
+| R-11 | Reset baru menghapus data setelah konfirmasi | TS-07 | TC-M02, TC-M03 | - | Tertutup |
 | R-12 | Layout responsif tanpa overflow horizontal | TS-08 | TC-M07 | - | Tertutup |
-| R-13 | Halaman memenuhi audit aksesibilitas dasar | TS-09 | TC-M08 | - | Tertutup |
+| R-13 | Halaman lolos audit aksesibilitas dasar | TS-09 | TC-M08 | - | Tertutup |
 | R-14 | Tema gelap dan terang berfungsi serta bertahan | TS-09 | TC-M06 | - | Tertutup |
 | R-15 | Tidak ada error runtime pada alur utama | TS-10 | TC-011 | - | Tertutup |
 | R-16 | Metadata SEO dasar valid, termasuk robots.txt | TS-10 | TC-M09 | BUG-003 | Tertutup |
@@ -75,5 +75,5 @@ Matriks ini menghubungkan kebutuhan, skenario, test case, dan bug. Tujuannya mem
 
 ## 5. Catatan
 
-- Setiap bug yang ditemukan sudah dipetakan ke minimal satu kebutuhan dan satu tes regresi atau bukti audit.
-- Kebutuhan non-fungsional seperti performa beban dan keamanan menyeluruh sengaja tidak dimasukkan karena berada di luar ruang lingkup. Lihat [01-test-plan.md](01-test-plan.md) bagian 3.2.
+- Tiap bug yang ditemukan dipetakan ke minimal satu kebutuhan dan satu tes regresi atau bukti audit.
+- Uji beban dan keamanan menyeluruh sengaja tidak masuk karena di luar ruang lingkup. Lihat [01-test-plan.md](01-test-plan.md) bagian 3.2.
